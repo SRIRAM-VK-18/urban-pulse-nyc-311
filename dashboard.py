@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 import streamlit as st
 import pandas as pd
@@ -89,9 +90,13 @@ st.markdown("---")
 def get_connection():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
+        port=int(os.getenv("DB_PORT")),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME")
+        database=os.getenv("DB_NAME"),
+        ssl_ca=str(Path(__file__).resolve().parent / "certificates" / "ca.pem"),
+        ssl_verify_cert=True,
+        ssl_verify_identity=True
     )
 
 
